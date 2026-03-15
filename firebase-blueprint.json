@@ -1,0 +1,48 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile and authentication state",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "format": "email" },
+        "displayName": { "type": "string" },
+        "role": { "type": "string", "enum": ["admin", "customer"] },
+        "otp": { "type": "string", "description": "Current active OTP for verification" },
+        "otpExpires": { "type": "string", "format": "date-time" },
+        "isVerified": { "type": "boolean" }
+      },
+      "required": ["email", "role"]
+    },
+    "Transaction": {
+      "title": "Transaction",
+      "description": "Financial ledger entry",
+      "type": "object",
+      "properties": {
+        "no": { "type": "integer" },
+        "name": { "type": "string" },
+        "tl": { "type": "number" },
+        "saleRate": { "type": "number" },
+        "buyingRate": { "type": "number" },
+        "presentRate": { "type": "number" },
+        "bdt": { "type": "number" },
+        "recipient": { "type": "string" },
+        "profit": { "type": "number" },
+        "date": { "type": "string", "format": "date-time" },
+        "userEmail": { "type": "string", "format": "email" },
+        "accessCode": { "type": "string" }
+      },
+      "required": ["name", "tl", "presentRate", "bdt", "recipient", "userEmail"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profiles"
+    },
+    "/transactions/{transactionId}": {
+      "schema": "Transaction",
+      "description": "Financial ledger entries"
+    }
+  }
+}

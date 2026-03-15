@@ -1,0 +1,65 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // ===============================================================
+    // Assumed Data Model
+    // ===============================================================
+    //
+    // Collection: users
+    // Document ID: userId (auth.uid)
+    // Fields:
+    //   - email: string (required)
+    //   - displayName: string
+    //   - role: string ('admin' | 'customer')
+    //   - otp: string
+    //   - isVerified: boolean
+    //
+    // Collection: transactions
+    // Document ID: auto-generated
+    // Fields:
+    //   - no: number
+    //   - name: string
+    //   - tl: number
+    //   - presentRate: number
+    //   - bdt: number
+    //   - recipient: string
+    //   - profit: number
+    //   - userEmail: string (required)
+    //   - date: timestamp
+    //
+    // ===============================================================
+
+    // Helper Functions
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isAuthenticated() && 
+        (get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin' ||
+         request.auth.token.email == "miniglobalshop@gmail.com");
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    function isTransactionOwner(data) {
+      return isAuthenticated() && request.auth.token.email == data.userEmail;
+    }
+
+    // User Rules
+    match /users/{userId} {
+      allow read: if isOwner(userId) || isAdmin();
+      allow create: if isAuthenticated() && isOwner(userId);
+      allow update: if (isOwner(userId) && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['role'])) || isAdmin();
+    }
+
+    // Transaction Rules
+    match /transactions/{transactionId} {
+      allow read: if isAdmin() || (isAuthenticated() && resource.data.userEmail == request.auth.token.email);
+      allow create, update, delete: if isAdmin();
+    }
+  }
+}
