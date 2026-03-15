@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Plus, X, Calculator, TrendingUp, Key, RefreshCw } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { LedgerEntry } from '../types';
+import { useLanguage } from '../contexts/LanguageContext';
 
 interface LedgerFormProps {
   onAdd: (entry: Omit<LedgerEntry, 'id' | 'no' | 'date'>) => void;
@@ -9,6 +10,7 @@ interface LedgerFormProps {
 
 const LedgerForm: React.FC<LedgerFormProps> = ({ onAdd }) => {
   const [isOpen, setIsOpen] = useState(false);
+  const { t } = useLanguage();
   const [formData, setFormData] = useState({
     name: '',
     tl: '',
@@ -77,7 +79,7 @@ const LedgerForm: React.FC<LedgerFormProps> = ({ onAdd }) => {
         className="flex items-center gap-2 bg-slate-900 hover:bg-slate-800 text-white px-6 py-3 rounded-lg font-bold transition-all shadow-md"
       >
         <Plus size={20} />
-        New Entry
+        {t.addTransaction}
       </button>
 
       <AnimatePresence>
@@ -98,7 +100,7 @@ const LedgerForm: React.FC<LedgerFormProps> = ({ onAdd }) => {
               className="relative w-full max-w-2xl bg-white rounded-2xl shadow-2xl overflow-hidden border border-slate-200"
             >
               <div className="p-6 border-b border-slate-100 flex justify-between items-center bg-slate-50">
-                <h2 className="text-xl font-bold text-slate-900">Add New Ledger Entry</h2>
+                <h2 className="text-xl font-bold text-slate-900">{t.addTransaction}</h2>
                 <button onClick={() => setIsOpen(false)} className="text-slate-400 hover:text-slate-600">
                   <X size={24} />
                 </button>
@@ -107,7 +109,7 @@ const LedgerForm: React.FC<LedgerFormProps> = ({ onAdd }) => {
               <form onSubmit={handleSubmit} className="p-8 space-y-6">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div className="space-y-2">
-                    <label className="text-sm font-bold text-slate-700">Client Name</label>
+                    <label className="text-sm font-bold text-slate-700">{t.clientName}</label>
                     <input
                       required
                       type="text"
@@ -118,7 +120,7 @@ const LedgerForm: React.FC<LedgerFormProps> = ({ onAdd }) => {
                     />
                   </div>
                   <div className="space-y-2">
-                    <label className="text-sm font-bold text-slate-700">Client Email (for login)</label>
+                    <label className="text-sm font-bold text-slate-700">{t.clientEmail}</label>
                     <input
                       required
                       type="email"
@@ -131,7 +133,7 @@ const LedgerForm: React.FC<LedgerFormProps> = ({ onAdd }) => {
                 </div>
 
                 <div className="space-y-2">
-                  <label className="text-sm font-bold text-slate-700">Recipient</label>
+                  <label className="text-sm font-bold text-slate-700">{t.recipient}</label>
                   <input
                     required
                     type="text"
@@ -143,7 +145,7 @@ const LedgerForm: React.FC<LedgerFormProps> = ({ onAdd }) => {
                 </div>
 
                 <div className="space-y-2">
-                  <label className="text-sm font-bold text-slate-700">Unique Access Code</label>
+                  <label className="text-sm font-bold text-slate-700">{t.accessCode}</label>
                   <div className="flex gap-2">
                     <div className="relative flex-1">
                       <Key className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" size={18} />
@@ -162,14 +164,14 @@ const LedgerForm: React.FC<LedgerFormProps> = ({ onAdd }) => {
                       className="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg transition-all flex items-center gap-2 font-bold text-sm"
                     >
                       <RefreshCw size={16} />
-                      Generate
+                      {t.generateCode}
                     </button>
                   </div>
                 </div>
 
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                   <div className="space-y-2">
-                    <label className="text-sm font-bold text-slate-700">TL Amount</label>
+                    <label className="text-sm font-bold text-slate-700">{t.tlAmount}</label>
                     <input
                       required
                       type="number"
@@ -181,7 +183,7 @@ const LedgerForm: React.FC<LedgerFormProps> = ({ onAdd }) => {
                     />
                   </div>
                   <div className="space-y-2">
-                    <label className="text-sm font-bold text-slate-700">Buying Rate</label>
+                    <label className="text-sm font-bold text-slate-700">{t.buyingRate}</label>
                     <input
                       required
                       type="number"
@@ -193,7 +195,7 @@ const LedgerForm: React.FC<LedgerFormProps> = ({ onAdd }) => {
                     />
                   </div>
                   <div className="space-y-2">
-                    <label className="text-sm font-bold text-slate-700">Sale Rate</label>
+                    <label className="text-sm font-bold text-slate-700">{t.saleRate}</label>
                     <input
                       required
                       type="number"
@@ -205,7 +207,7 @@ const LedgerForm: React.FC<LedgerFormProps> = ({ onAdd }) => {
                     />
                   </div>
                   <div className="space-y-2">
-                    <label className="text-sm font-bold text-slate-700">Present Rate</label>
+                    <label className="text-sm font-bold text-slate-700">{t.presentRate}</label>
                     <input
                       required
                       type="number"
@@ -243,7 +245,7 @@ const LedgerForm: React.FC<LedgerFormProps> = ({ onAdd }) => {
                   type="submit"
                   className="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-4 rounded-lg transition-all shadow-lg"
                 >
-                  Save Entry
+                  {t.addRecord}
                 </button>
               </form>
             </motion.div>

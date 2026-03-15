@@ -1,6 +1,7 @@
 import React from 'react';
 import { TrendingUp, ArrowRightLeft } from 'lucide-react';
 import { motion } from 'motion/react';
+import { useLanguage } from '../contexts/LanguageContext';
 
 interface LedgerSummaryProps {
   totalProfit: number;
@@ -9,6 +10,8 @@ interface LedgerSummaryProps {
 }
 
 const LedgerSummary: React.FC<LedgerSummaryProps> = ({ totalProfit, totalBDT, showProfit = true }) => {
+  const { t } = useLanguage();
+
   return (
     <div className={`grid grid-cols-1 ${showProfit ? 'md:grid-cols-2' : ''} gap-6 mb-8`}>
       {showProfit && (
@@ -21,7 +24,7 @@ const LedgerSummary: React.FC<LedgerSummaryProps> = ({ totalProfit, totalBDT, sh
             <TrendingUp className="text-emerald-600" size={28} />
           </div>
           <div>
-            <p className="text-sm font-semibold text-slate-500 uppercase tracking-wider">Total Profit</p>
+            <p className="text-sm font-semibold text-slate-500 uppercase tracking-wider">{t.totalProfit}</p>
             <h3 className="text-3xl font-bold text-slate-900">৳{totalProfit.toLocaleString()}</h3>
           </div>
         </motion.div>
@@ -37,7 +40,7 @@ const LedgerSummary: React.FC<LedgerSummaryProps> = ({ totalProfit, totalBDT, sh
           <ArrowRightLeft className="text-blue-600" size={28} />
         </div>
         <div>
-          <p className="text-sm font-semibold text-slate-500 uppercase tracking-wider">Total BDT Transferred</p>
+          <p className="text-sm font-semibold text-slate-500 uppercase tracking-wider">{t.totalBDT}</p>
           <h3 className="text-3xl font-bold text-slate-900">৳{totalBDT.toLocaleString()}</h3>
         </div>
       </motion.div>

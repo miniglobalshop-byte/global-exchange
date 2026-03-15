@@ -4,6 +4,8 @@ import { signInWithPopup } from 'firebase/auth';
 import { doc, setDoc, getDoc, updateDoc } from 'firebase/firestore';
 import { motion } from 'motion/react';
 import { LogIn, Mail, ShieldCheck, ArrowRight, AlertCircle, CheckCircle2 } from 'lucide-react';
+import { useLanguage } from '../contexts/LanguageContext';
+import { LanguageSwitcher } from './LanguageSwitcher';
 
 interface AuthProps {
   onAuthenticated: (user: any) => void;
@@ -12,6 +14,7 @@ interface AuthProps {
 export const Login: React.FC<AuthProps> = ({ onAuthenticated }) => {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const { t } = useLanguage();
 
   const handleGoogleLogin = async () => {
     setLoading(true);
@@ -45,7 +48,10 @@ export const Login: React.FC<AuthProps> = ({ onAuthenticated }) => {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 flex items-center justify-center p-4">
+    <div className="min-h-screen bg-slate-50 flex items-center justify-center p-4 relative">
+      <div className="absolute top-8 right-8">
+        <LanguageSwitcher />
+      </div>
       <motion.div 
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
@@ -55,7 +61,7 @@ export const Login: React.FC<AuthProps> = ({ onAuthenticated }) => {
           <ShieldCheck size={32} />
         </div>
         <h1 className="text-2xl font-black text-slate-900 uppercase tracking-tighter mb-2">Global Exchange</h1>
-        <p className="text-slate-500 font-medium mb-8">নিরাপদ লগইন করতে আপনার গুগল অ্যাকাউন্ট ব্যবহার করুন।</p>
+        <p className="text-slate-500 font-medium mb-8">{t.loginSubtitle}</p>
 
         {error && (
           <div className="mb-6 p-4 bg-rose-50 border border-rose-100 rounded-xl text-rose-600 text-sm font-bold flex items-center gap-2">
@@ -74,13 +80,13 @@ export const Login: React.FC<AuthProps> = ({ onAuthenticated }) => {
           ) : (
             <>
               <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="Google" className="w-5 h-5" />
-              গুগল দিয়ে লগইন করুন
+              {t.loginButton}
             </>
           )}
         </button>
 
         <p className="mt-8 text-slate-400 text-xs font-bold uppercase tracking-widest">
-          &copy; 2026 Global Exchange Security
+          &copy; 2026 Global Exchange {t.security}
         </p>
       </motion.div>
     </div>
@@ -92,6 +98,7 @@ export const Verify: React.FC<{ user: any; onVerified: () => void }> = ({ user, 
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [sent, setSent] = useState(false);
+  const { t } = useLanguage();
 
   const generateAndSendOTP = async () => {
     setLoading(true);
@@ -124,7 +131,7 @@ export const Verify: React.FC<{ user: any; onVerified: () => void }> = ({ user, 
         await updateDoc(userRef, { isVerified: true, otp: null });
         onVerified();
       } else {
-        setError('ভুল কোড, দয়া করে সঠিক কোডটি দিন।');
+        setError(t.wrongCode);
       }
     } catch (err: any) {
       setError(err.message);
@@ -134,7 +141,10 @@ export const Verify: React.FC<{ user: any; onVerified: () => void }> = ({ user, 
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 flex items-center justify-center p-4">
+    <div className="min-h-screen bg-slate-50 flex items-center justify-center p-4 relative">
+      <div className="absolute top-8 right-8">
+        <LanguageSwitcher />
+      </div>
       <motion.div 
         initial={{ opacity: 0, scale: 0.95 }}
         animate={{ opacity: 1, scale: 1 }}
@@ -144,8 +154,8 @@ export const Verify: React.FC<{ user: any; onVerified: () => void }> = ({ user, 
           <div className="inline-flex items-center justify-center w-16 h-16 bg-blue-50 text-blue-600 rounded-2xl mb-4">
             <Mail size={32} />
           </div>
-          <h2 className="text-2xl font-black text-slate-900 uppercase tracking-tighter">ইমেইল ভেরিফিকেশন</h2>
-          <p className="text-slate-500 font-medium">আপনার ইমেইলে পাঠানো ৬ ডিজিটের কোডটি দিন।</p>
+          <h2 className="text-2xl font-black text-slate-900 uppercase tracking-tighter">{t.verifyTitle}</h2>
+          <p className="text-slate-500 font-medium">{t.verifySubtitle}</p>
         </div>
 
         {!sent ? (
@@ -154,18 +164,18 @@ export const Verify: React.FC<{ user: any; onVerified: () => void }> = ({ user, 
             disabled={loading}
             className="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-4 rounded-xl transition-all shadow-lg flex items-center justify-center gap-2 group disabled:opacity-50"
           >
-            {loading ? 'পাঠানো হচ্ছে...' : 'ভেরিফিকেশন কোড পাঠান'}
+            {loading ? t.sending : t.sendCode}
             <ArrowRight size={20} className="group-hover:translate-x-1 transition-transform" />
           </button>
         ) : (
           <form onSubmit={handleVerify} className="space-y-6">
             <div className="bg-emerald-50 border border-emerald-100 p-4 rounded-xl text-emerald-700 text-sm font-bold flex items-center gap-2 mb-4">
               <CheckCircle2 size={18} />
-              <span>কোডটি আপনার ইমেইলে পাঠানো হয়েছে।</span>
+              <span>{t.codeSent}</span>
             </div>
 
             <div className="space-y-2">
-              <label className="text-sm font-bold text-slate-700 uppercase tracking-wider">ভেরিফিকেশন কোড</label>
+              <label className="text-sm font-bold text-slate-700 uppercase tracking-wider">{t.verifyTitle}</label>
               <input
                 type="text"
                 maxLength={6}
@@ -188,7 +198,7 @@ export const Verify: React.FC<{ user: any; onVerified: () => void }> = ({ user, 
               disabled={loading || otp.length < 6}
               className="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-4 rounded-xl transition-all shadow-lg flex items-center justify-center gap-2 disabled:opacity-50"
             >
-              {loading ? 'যাচাই করা হচ্ছে...' : 'কোড যাচাই করুন'}
+              {loading ? t.verifying : t.verifyButton}
             </button>
 
             <button
@@ -196,7 +206,7 @@ export const Verify: React.FC<{ user: any; onVerified: () => void }> = ({ user, 
               onClick={() => setSent(false)}
               className="w-full text-slate-400 hover:text-slate-600 font-bold text-sm transition-colors"
             >
-              কোড পাননি? আবার পাঠান
+              {t.resendCode}
             </button>
           </form>
         )}

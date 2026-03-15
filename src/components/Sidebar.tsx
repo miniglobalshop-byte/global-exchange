@@ -9,6 +9,7 @@ import {
   Globe,
   FileText
 } from 'lucide-react';
+import { useLanguage } from '../contexts/LanguageContext';
 
 interface SidebarProps {
   activeTab: string;
@@ -16,10 +17,12 @@ interface SidebarProps {
 }
 
 const Sidebar: React.FC<SidebarProps> = ({ activeTab, setActiveTab }) => {
+  const { t } = useLanguage();
+
   const menuItems = [
-    { id: 'ledger', label: 'Financial Ledger', icon: FileText },
-    { id: 'clients', label: 'Clients', icon: Users },
-    { id: 'settings', label: 'Settings', icon: Settings },
+    { id: 'ledger', label: t.ledger, icon: FileText },
+    { id: 'clients', label: t.clients, icon: Users },
+    { id: 'settings', label: t.settings, icon: Settings },
   ];
 
   return (
@@ -57,11 +60,6 @@ const Sidebar: React.FC<SidebarProps> = ({ activeTab, setActiveTab }) => {
           <p className="text-xs text-slate-500 font-medium">USD/BDT: 110.50</p>
           <p className="text-xs text-slate-500 font-medium">TRY/BDT: 3.42</p>
         </div>
-        
-        <button className="w-full flex items-center gap-3 px-4 py-3 text-slate-400 hover:text-slate-900 hover:bg-slate-50 rounded-xl transition-colors">
-          <LogOut size={20} />
-          <span className="text-sm font-bold">Sign Out</span>
-        </button>
       </div>
     </div>
   );
